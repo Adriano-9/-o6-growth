@@ -22,13 +22,13 @@ const variants: Record<string, Variant> = {
   pagamento: {
     step: "Passo 1 de 3 concluído",
     title: <>Pagamento <em className="normal-case text-[#f2542d]" style={serif}>recebido</em>.</>,
-    text: "Agora falta só o formulário. São uns 5 minutos para você contar sobre o negócio e o atendimento.",
+    text: "Agora falta só o formulário: 25 perguntas rápidas sobre marca, oferta, presença, conteúdo e atendimento. Leva uns 12 minutos.",
     cta: { href: "/diagnostico/formulario", label: "Preencher o formulário" },
   },
   express: {
     step: "Passo 2 de 3 concluído",
     title: <>Recebemos suas <em className="normal-case text-[#f2542d]" style={serif}>respostas</em>.</>,
-    text: "Agora analisamos sua presença e o que você contou. Em até 48h úteis você recebe pelo WhatsApp até 3 prioridades em ordem, revisadas por uma pessoa.",
+    text: "Agora analisamos sua presença e o que você contou. Em até 48h úteis você recebe pelo WhatsApp a nota de cada uma das 5 frentes e 3 prioridades em ordem, revisadas por uma pessoa.",
     cta: { href: whatsappUrl("Olá, acabei de enviar o formulário do Diagnóstico Express."), label: "Falar com a O6 no WhatsApp", external: true },
   },
 };

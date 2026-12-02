@@ -1,4 +1,4 @@
-import { EXPRESS_CHECK_COUNT, EXPRESS_FRONTS, type ExpressDiagnosisInput, type FrontId } from "./fronts";
+import { EXPRESS_CHECK_COUNT, EXPRESS_FRONTS, type ExpressAnswersInput, type FrontId } from "./fronts";
 
 export type ExpressFrontResult = {
   id: FrontId;
@@ -33,7 +33,7 @@ const SERVICE_BY_FRONT: Record<FrontId, { service: string; why: string }> = {
 
 const VALUE = { sim: 5, parcial: 3, nao: 1 } as const;
 
-export function buildExpressReport(input: ExpressDiagnosisInput): ExpressReport {
+export function buildExpressReport(input: ExpressAnswersInput): ExpressReport {
   const fronts: ExpressFrontResult[] = EXPRESS_FRONTS.map((front) => {
     const answer = input.fronts[front.id];
     const known = front.checks.filter((check) => answer.checks[check.id] !== "nao_sei");

@@ -94,7 +94,18 @@ export type ExpressDiagnosisInput = {
   fronts: Record<FrontId, FrontInput>;
 };
 
+/** Respostas do formulário sem os dados de pagamento (fluxo do link manual do Mercado Pago). */
+export type ExpressAnswersInput = Omit<ExpressDiagnosisInput, "paymentId" | "externalReference">;
+
 export function isExpressDiagnosisInput(value: unknown): value is ExpressDiagnosisInput {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) return false;
+  const input = value as Record<string, unknown>;
+  if (typeof input.paymentId !== "string" || !/^\d{1,20}$/.test(input.paymentId) ||
+      typeof input.externalReference !== "string" || input.externalReference.length > 80) return false;
+  return isExpressAnswersInput(value);
+}
+
+export function isExpressAnswersInput(value: unknown): value is ExpressAnswersInput {
   const isRecord = (item: unknown): item is Record<string, unknown> =>
     typeof item === "object" && item !== null && !Array.isArray(item);
   if (!isRecord(value)) return false;
@@ -104,8 +115,6 @@ export function isExpressDiagnosisInput(value: unknown): value is ExpressDiagnos
   const business = input.business;
   const fronts = input.fronts;
   if (input.consent !== true ||
-      typeof input.paymentId !== "string" || !/^\d{1,20}$/.test(input.paymentId) ||
-      typeof input.externalReference !== "string" || input.externalReference.length > 80 ||
       typeof contact.name !== "string" || contact.name.trim().length < 2 ||
       typeof contact.email !== "string" || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact.email) ||
       typeof business.name !== "string" || business.name.trim().length < 2 ||

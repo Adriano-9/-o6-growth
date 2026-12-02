@@ -1,4 +1,4 @@
-import type { ExpressDiagnosisInput } from "./fronts";
+import type { ExpressAnswersInput } from "./fronts";
 import type { ExpressReport } from "./report";
 
 export type DiagnosisQualification = {
@@ -27,7 +27,7 @@ function segmentFit(segment: string): "primary" | "secondary" | "other" {
 }
 
 export function qualifyDiagnosis(
-  input: ExpressDiagnosisInput,
+  input: ExpressAnswersInput,
   report: ExpressReport,
 ): DiagnosisQualification {
   let score = 25; // Pagamento confirmado: sinal explícito de intenção.

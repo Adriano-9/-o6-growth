@@ -343,10 +343,11 @@ function StatusScreen({ text }: { text: string }) {
   );
 }
 
-function Intake({
+export function Intake({
   buyer,
   paymentId,
   externalReference,
+  mode = "verified",
   loading,
   error,
   onSubmitStart,
@@ -356,6 +357,8 @@ function Intake({
   buyer: Buyer;
   paymentId: string;
   externalReference: string;
+  /** "manual": pagamento pelo link fixo do Mercado Pago, conferido pela O6. */
+  mode?: "verified" | "manual";
   loading: boolean;
   error: string;
   onSubmitStart: () => void;
@@ -374,9 +377,11 @@ function Intake({
       const value = String(form.get(name) ?? "").trim();
       return value ? Number(value) : undefined;
     };
+    const manual = mode === "manual";
     const payload = {
-      paymentId,
-      externalReference,
+      ...(manual
+        ? { operacaoMp: String(form.get("operacaoMp") ?? "") }
+        : { paymentId, externalReference }),
       contact: {
         name: String(form.get("name") ?? ""),
         email: String(form.get("email") ?? ""),
@@ -399,7 +404,7 @@ function Intake({
     };
 
     try {
-      const response = await fetch("/api/diagnostico/submit", {
+      const response = await fetch(manual ? "/api/diagnostico/express/intake" : "/api/diagnostico/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
@@ -429,7 +434,7 @@ function Intake({
       <section className="mx-auto grid max-w-6xl gap-10 px-6 py-12 lg:grid-cols-[.72fr_1.28fr] lg:py-16">
         <div>
           <div className="inline-flex items-center gap-2 border border-emerald-700/30 bg-emerald-600/10 px-3 py-2 text-xs font-bold uppercase tracking-widest text-emerald-800">
-            <CheckCircle2 className="h-4 w-4" /> Pagamento confirmado
+            <CheckCircle2 className="h-4 w-4" /> {mode === "manual" ? "Pagamento recebido pelo link" : "Pagamento confirmado"}
           </div>
           <h1 className="mt-6 text-4xl [font-family:var(--font-o6-display)] font-normal uppercase leading-tight">Vamos entender as cinco frentes do seu negócio.</h1>
           <p className="mt-5 leading-relaxed text-[#585d5b]">
@@ -451,9 +456,12 @@ function Intake({
           </div>
           <div className="grid gap-5 sm:grid-cols-2">
             <Field label="Seu nome" name="name" required />
-            <Field label="E-mail do pagamento" name="email" type="email" required defaultValue={buyer.email} readOnly={Boolean(buyer.email)} />
+            <Field label={mode === "manual" ? "Seu e-mail" : "E-mail do pagamento"} name="email" type="email" required defaultValue={buyer.email} readOnly={Boolean(buyer.email)} />
             <Field label="WhatsApp" name="phone" required defaultValue={buyer.phone} />
             <Field label="Nome do negócio" name="business" required />
+            {mode === "manual" && (
+              <Field label="Número da operação no Mercado Pago (opcional)" name="operacaoMp" placeholder="Está no comprovante" />
+            )}
             <label className="text-sm font-bold text-[#1d2022]">
               Segmento
               <select name="segment" className={inputClass} required defaultValue="">
