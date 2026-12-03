@@ -14,6 +14,7 @@ type Variant = {
   title: React.ReactNode;
   text: string;
   cta: { href: string; label: string; external?: boolean };
+  note?: { text: string; href: string; label: string };
 };
 
 // tipo=pagamento: volta do Mercado Pago (configurar como URL de sucesso do link).
@@ -23,7 +24,12 @@ const variants: Record<string, Variant> = {
     step: "Passo 1 de 3 concluído",
     title: <>Pagamento <em className="normal-case text-[#f2542d]" style={serif}>recebido</em>.</>,
     text: "Agora falta só o formulário: 25 perguntas rápidas sobre marca, oferta, presença, conteúdo e atendimento. Leva uns 12 minutos.",
-    cta: { href: "/diagnostico/formulario", label: "Preencher o formulário" },
+    cta: { href: "/diagnostico/formulario", label: "Preencher o formulário do diagnóstico" },
+    note: {
+      text: "Comprou o Kit O6?",
+      href: whatsappUrl("Olá, acabei de comprar o Kit O6 e quero receber o acesso."),
+      label: "Receber o acesso pelo WhatsApp",
+    },
   },
   express: {
     step: "Passo 2 de 3 concluído",
@@ -51,6 +57,12 @@ function Inner() {
         )}
         <Link href="/portfolio/index.html" className="inline-flex items-center rounded-[2px] border border-[#1d2022] px-5 py-4 text-[15px] font-bold">Ver o portfólio</Link>
       </div>
+      {v.note && (
+        <p className="text-[15px] text-[#1d2022]">
+          {v.note.text}{" "}
+          <a href={v.note.href} target="_blank" rel="noopener noreferrer" className="font-bold underline underline-offset-4">{v.note.label}</a>
+        </p>
+      )}
       <p className="text-sm text-[#585d5b]">Não envie dados de pacientes ou clientes pelo WhatsApp.</p>
     </section>
   );
